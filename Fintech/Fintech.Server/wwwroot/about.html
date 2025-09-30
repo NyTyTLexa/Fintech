@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Финансовый менеджер - О нас</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .about-hero {
+            padding: 150px 50px 100px;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .about-hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .about-hero h1 {
+            font-size: 56px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .about-hero p {
+            font-size: 20px;
+            opacity: 0.9;
+            line-height: 1.6;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .mission-section {
+            padding: 100px 50px;
+            background: #0a0a0a;
+        }
+
+        .mission-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .mission-text h2 {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 25px;
+        }
+
+        .mission-text p {
+            color: #999;
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .mission-image {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+            border-radius: 30px;
+            padding: 60px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .mission-icon {
+            font-size: 120px;
+            margin-bottom: 20px;
+        }
+
+        .values-section {
+            padding: 100px 50px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05), rgba(118, 75, 162, 0.05));
+        }
+
+        .values-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .value-card {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            padding: 50px 40px;
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(102, 126, 234, 0.5);
+        }
+
+        .value-icon {
+            font-size: 64px;
+            margin-bottom: 25px;
+        }
+
+        .value-card h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .value-card p {
+            color: #aaa;
+            line-height: 1.6;
+            font-size: 15px;
+        }
+
+        .team-section {
+            padding: 100px 50px;
+            background: #0a0a0a;
+        }
+
+        .team-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .team-member {
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .member-photo {
+            width: 100%;
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            transition: all 0.3s ease;
+        }
+
+        .team-member:hover .member-photo {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.3);
+        }
+
+        .member-name {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .member-role {
+            color: #999;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .member-social {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .social-link {
+            width: 35px;
+            height: 35px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: white;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .stats-section {
+            padding: 100px 50px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100%" height="100%" fill="url(%23dots)"/></svg>');
+        }
+
+        .stats-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 56px;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        @media (max-width: 1024px) {
+            .mission-content {
+                grid-template-columns: 1fr;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .about-hero {
+                padding: 120px 30px 60px;
+            }
+
+            .about-hero h1 {
+                font-size: 36px;
+            }
+
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">Финансовый менеджер</a>
+        <ul class="nav-links">
+            <li><a href="index.html#features">Возможности</a></li>
+            <li><a href="pricing.html">Тарифы</a></li>
+            <li><a href="about.html">О нас</a></li>
+            <li><a href="contact.html">Контакты</a></li>
+        </ul>
+        <div class="nav-buttons">
+            <a href="auth.html" class="btn btn-outline">Войти</a>
+            <a href="auth.html" class="btn btn-primary">Начать</a>
+        </div>
+    </nav>
+
+    <section class="about-hero">
+        <div class="about-hero-content">
+            <h1>Мы делаем управление финансами простым</h1>
+            <p>
+                Финансовый менеджер — это команда профессионалов, которые верят, что каждый человек заслуживает удобных инструментов для контроля своих финансов. Мы создаем продукт, который помогает людям достигать финансовых целей.
+            </p>
+        </div>
+    </section>
+
+    <section class="mission-section">
+        <div class="mission-content">
+            <div class="mission-text">
+                <h2>Наша миссия</h2>
+                <p>
+                    Мы создаем Финансовый менеджер, чтобы сделать управление личными финансами доступным и понятным для каждого. Наша цель — помочь людям контролировать расходы, планировать бюджет и достигать финансовых целей без стресса и сложностей.
+                </p>
+                <p>
+                    Мы верим, что финансовая грамотность начинается с правильных инструментов. Поэтому мы разработали интуитивно понятное приложение, которое автоматизирует рутинные задачи и предоставляет ценную аналитику в режиме реального времени.
+                </p>
+                <p>
+                    Безопасность, прозрачность и удобство — наши главные приоритеты. Мы используем банковское шифрование, не храним ваши пароли и постоянно совершенствуем продукт на основе отзывов пользователей.
+                </p>
+            </div>
+            <div class="mission-image">
+                <div class="mission-icon">🎯</div>
+                <h3 style="font-size: 28px; margin-bottom: 15px;">Цель: помочь сэкономить</h3>
+                <p style="color: #ccc; font-size: 18px;">более 1 млрд рублей<br>нашим пользователям</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="values-section">
+        <div class="section-header">
+            <span class="section-tag">Наши ценности</span>
+            <h2>На чём мы строим компанию</h2>
+            <p>Принципы, которыми мы руководствуемся каждый день</p>
+        </div>
+
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="value-icon">🔒</div>
+                <h3>Безопасность</h3>
+                <p>Ваши данные защищены банковским шифрованием. Мы никогда не продаём информацию третьим лицам.</p>
+            </div>
+
+            <div class="value-card">
+                <div class="value-icon">💡</div>
+                <h3>Инновации</h3>
+                <p>Мы постоянно внедряем новые технологии: ИИ для категоризации, интеграция с банками, умные уведомления.</p>
+            </div>
+
+            <div class="value-card">
+                <div class="value-icon">🤝</div>
+                <h3>Прозрачность</h3>
+                <p>Честные цены, открытый roadmap, регулярные обновления. Мы всегда на связи с нашими пользователями.</p>
+            </div>
+
+            <div class="value-card">
+                <div class="value-icon">⚡</div>
+                <h3>Простота</h3>
+                <p>Сложные вещи должны быть простыми. Мы делаем интерфейс интуитивным, а функции — понятными.</p>
+            </div>
+
+            <div class="value-card">
+                <div class="value-icon">🚀</div>
+                <h3>Скорость</h3>
+                <p>Быстрая загрузка, мгновенная синхронизация, оперативная поддержка. Ваше время важно для нас.</p>
+            </div>
+
+            <div class="value-card">
+                <div class="value-icon">❤️</div>
+                <h3>Забота</h3>
+                <p>Мы создаём продукт с душой. Каждая деталь продумана для вашего комфорта и удобства.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="team-section">
+        <div class="section-header">
+            <span class="section-tag">Команда</span>
+            <h2>Люди за Финансовый менеджер</h2>
+            <p>Познакомьтесь с нашей командой профессионалов</p>
+        </div>
+
+        <div class="team-grid">
+            <div class="team-member">
+                <div class="member-photo">👨‍💻</div>
+                <div class="member-name">Алексей Иванов</div>
+                <div class="member-role">CEO & Co-Founder</div>
+                <div class="member-social">
+                    <a href="#" class="social-link">📧</a>
+                    <a href="#" class="social-link">🔗</a>
+                    <a href="#" class="social-link">🐦</a>
+                </div>
+            </div>
+
+            <div class="team-member">
+                <div class="member-photo">👩‍💼</div>
+                <div class="member-name">Мария Петрова</div>
+                <div class="member-role">CTO & Co-Founder</div>
+                <div class="member-social">
+                    <a href="#" class="social-link">📧</a>
+                    <a href="#" class="social-link">🔗</a>
+                    <a href="#" class="social-link">🐦</a>
+                </div>
+            </div>
+
+            <div class="team-member">
+                <div class="member-photo">👨‍🎨</div>
+                <div class="member-name">Дмитрий Соколов</div>
+                <div class="member-role">Lead Designer</div>
+                <div class="member-social">
+                    <a href="#" class="social-link">📧</a>
+                    <a href="#" class="social-link">🔗</a>
+                    <a href="#" class="social-link">🐦</a>
+                </div>
+            </div>
+
+            <div class="team-member">
+                <div class="member-photo">👩‍💻</div>
+                <div class="member-name">Анна Смирнова</div>
+                <div class="member-role">Backend Developer</div>
+                <div class="member-social">
+                    <a href="#" class="social-link">📧</a>
+                    <a href="#" class="social-link">🔗</a>
+                    <a href="#" class="social-link">🐦</a>
+                </div>
+            </div>
+
+            <div class="team-member">
+                <div class="member-photo">👨‍💼</div>
+                <div class="member-name">Игорь Волков</div>
+                <div class="member-role">Product Manager</div>
+                <div class="member-social">
+                    <a href="#" class="social-link">📧</a>
+                    <a href="#" class="social-link">🔗</a>
+                    <a href="#" class="social-link">🐦</a>
+                </div>
+            </div>
+
+            <div class="team-member">
+                <div class="member-photo">👩‍🔬</div>
+                <div class="member-name">Елена Кузнецова</div>
+                <div class="member-role">Data Scientist</div>
+                <div class="member-social">
+                    <a href="#" class="social-link">📧</a>
+                    <a href="#" class="social-link">🔗</a>
+                    <a href="#" class="social-link">🐦</a>
+                </div>
+            </div>
+
+            <div class="team-member">
+                <div class="member-photo">👨‍🚀</div>
+                <div class="member-name">Сергей Новиков</div>
+                <div class="member-role">DevOps Engineer</div>
+                <div class="member-social">
+                    <a href="#" class="social-link">📧</a>
+                    <a href="#" class="social-link">🔗</a>
+                    <a href="#" class="social-link">🐦</a>
+                </div>
+            </div>
+
+            <div class="team-member">
+                <div class="member-photo">👩‍🎓</div>
+                <div class="member-name">Ольга Морозова</div>
+                <div class="member-role">Head of Support</div>
+                <div class="member-social">
+                    <a href="#" class="social-link">📧</a>
+                    <a href="#" class="social-link">🔗</a>
+                    <a href="#" class="social-link">🐦</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number">2019</div>
+                <div class="stat-label">Год основания</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">50K+</div>
+                <div class="stat-label">Активных пользователей</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">25+</div>
+                <div class="stat-label">Членов команды</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">15+</div>
+                <div class="stat-label">Стран присутствия</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>Финансовый менеджер</h3>
+                <p>Современное решение для управления личными финансами. Простота, безопасность и полный контроль.</p>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Продукт</h4>
+                <ul>
+                    <li><a href="index.html#features">Возможности</a></li>
+                    <li><a href="pricing.html">Тарифы</a></li>
+                    <li><a href="#">Интеграции</a></li>
+                    <li><a href="#">API</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Компания</h4>
+                <ul>
+                    <li><a href="about.html">О нас</a></li>
+                    <li><a href="#">Блог</a></li>
+                    <li><a href="#">Карьера</a></li>
+                    <li><a href="contact.html">Контакты</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Поддержка</h4>
+                <ul>
+                    <li><a href="#">Помощь</a></li>
+                    <li><a href="#">Документация</a></li>
+                    <li><a href="#">Политика</a></li>
+                    <li><a href="#">Безопасность</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            © 2025 Финансовый менеджер. Все права защищены.
+        </div>
+    </footer>
+
+    <script src="scripts.js"></script>
+</body>
+</html>

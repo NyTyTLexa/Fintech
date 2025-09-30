@@ -1,0 +1,396 @@
+@* @page "/dashboard" *@
+@* @using Radzen *@
+@* @using Radzen.Blazor *@
+@* @using System.Security.Claims *@
+@* @using Fintech.Models; *@
+@* @inject NavigationManager Navigation *@
+@* @inject DialogService DialogService *@
+@* @inject NotificationService NotificationService *@
+
+@* <PageTitle>Dashboard - FinanceFlow</PageTitle> *@
+
+@* <RadzenLayout> *@
+@*     <RadzenHeader> *@
+@*         <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="1rem" Style="width: 100%; padding: 1rem 2rem;"> *@
+@*             <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="0.5rem"> *@
+@*                 <RadzenText TextStyle="TextStyle.H5" Style="margin: 0; font-weight: 800;"> *@
+@*                     💰 FinanceFlow *@
+@*                 </RadzenText> *@
+@*             </RadzenStack> *@
+            
+@*             <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="1rem" Style="margin-left: auto;"> *@
+@*                 <RadzenBadge BadgeStyle="BadgeStyle.Danger" Text="@unreadNotifications.ToString()" Visible="@(unreadNotifications > 0)"> *@
+@*                     <RadzenButton Icon="notifications" ButtonStyle="ButtonStyle.Light" Size="ButtonSize.Medium" Click="@ShowNotifications" /> *@
+@*                 </RadzenBadge> *@
+                
+@*                 <RadzenButton Text="Добавить транзакцию" Icon="add" ButtonStyle="ButtonStyle.Primary" Click="@OpenAddTransactionDialog" /> *@
+                
+@*                 <RadzenProfileMenu> *@
+@*                     <Template> *@
+@*                         <RadzenGravatar Email="@userEmail" /> *@
+@*                     </Template> *@
+@*                     <ChildContent> *@
+@*                         <RadzenProfileMenuItem Text="Профиль" Value="profile" Icon="person" /> *@
+@*                         <RadzenProfileMenuItem Text="Настройки" Value="settings" Icon="settings" /> *@
+@*                         <RadzenProfileMenuItem Text="Выйти" Value="logout" Icon="logout" Click="@Logout" /> *@
+@*                     </ChildContent> *@
+@*                 </RadzenProfileMenu> *@
+@*             </RadzenStack> *@
+@*         </RadzenStack> *@
+@*     </RadzenHeader> *@
+    
+@*     <RadzenSidebar Style="width: 280px; background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);"> *@
+@*         <RadzenPanelMenu> *@
+@*             <RadzenPanelMenuItem Text="Дашборд" Icon="dashboard" Path="/dashboard" /> *@
+@*             <RadzenPanelMenuItem Text="Транзакции" Icon="receipt_long" Path="/transactions" /> *@
+@*             <RadzenPanelMenuItem Text="Аналитика" Icon="analytics" Path="/analytics" /> *@
+@*             <RadzenPanelMenuItem Text="Бюджеты" Icon="savings" Path="/budgets" /> *@
+@*             <RadzenPanelMenuItem Text="Счета" Icon="account_balance" Path="/accounts" /> *@
+@*             <RadzenPanelMenuItem Text="Категории" Icon="folder" Path="/categories" /> *@
+@*             <RadzenPanelMenuItem Text="Настройки" Icon="settings" Path="/settings" /> *@
+@*         </RadzenPanelMenu> *@
+@*     </RadzenSidebar> *@
+    
+@*     <RadzenBody Style="padding: 2rem; background: #f5f7fa;"> *@
+@*         <!-- Welcome Section --> *@
+@*         <RadzenStack Gap="0.5rem" Style="margin-bottom: 2rem;"> *@
+@*             <RadzenText TextStyle="TextStyle.H4" Style="margin: 0; font-weight: 800;"> *@
+@*                 Добро пожаловать, @userName! *@
+@*             </RadzenText> *@
+@*             <RadzenText TextStyle="TextStyle.Body1" Style="color: #666;"> *@
+@*                 Вот что происходит с вашими финансами сегодня *@
+@*             </RadzenText> *@
+@*         </RadzenStack> *@
+
+@*         <!-- Stats Cards --> *@
+@*         <RadzenRow Gap="1.5rem" Style="margin-bottom: 2rem;"> *@
+@*             <RadzenColumn Size="12" SizeMD="6" SizeLG="3"> *@
+@*                 <RadzenCard Style="height: 100%; background: linear-gradient(135deg, #667eea, #764ba2); color: white;"> *@
+@*                     <RadzenStack Gap="0.5rem"> *@
+@*                         <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.SpaceBetween" AlignItems="AlignItems.Center"> *@
+@*                             <RadzenIcon Icon="account_balance_wallet" Style="font-size: 2rem;" /> *@
+@*                             <RadzenBadge Text="↑ 12.5%" BadgeStyle="BadgeStyle.Success" /> *@
+@*                         </RadzenStack> *@
+@*                         <RadzenText TextStyle="TextStyle.Caption" Style="opacity: 0.9;">Общий баланс</RadzenText> *@
+@*                         <RadzenText TextStyle="TextStyle.H4" Style="font-weight: 800;">@FormatCurrency(totalBalance)</RadzenText> *@
+@*                         <RadzenText TextStyle="TextStyle.Caption" Style="opacity: 0.8;">По всем счетам</RadzenText> *@
+@*                     </RadzenStack> *@
+@*                 </RadzenCard> *@
+@*             </RadzenColumn> *@
+
+@*             <RadzenColumn Size="12" SizeMD="6" SizeLG="3"> *@
+@*                 <RadzenCard Style="height: 100%;"> *@
+@*                     <RadzenStack Gap="0.5rem"> *@
+@*                         <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.SpaceBetween" AlignItems="AlignItems.Center"> *@
+@*                             <RadzenIcon Icon="trending_up" Style="font-size: 2rem; color: #11998e;" /> *@
+@*                             <RadzenBadge Text="↑ 8.2%" BadgeStyle="BadgeStyle.Success" /> *@
+@*                         </RadzenStack> *@
+@*                         <RadzenText TextStyle="TextStyle.Caption">Доходы</RadzenText> *@
+@*                         <RadzenText TextStyle="TextStyle.H4" Style="font-weight: 800; color: #11998e;">@FormatCurrency(totalIncome)</RadzenText> *@
+@*                         <RadzenText TextStyle="TextStyle.Caption" Style="color: #999;">За этот месяц</RadzenText> *@
+@*                     </RadzenStack> *@
+@*                 </RadzenCard> *@
+@*             </RadzenColumn> *@
+
+@*             <RadzenColumn Size="12" SizeMD="6" SizeLG="3"> *@
+@*                 <RadzenCard Style="height: 100%;"> *@
+@*                     <RadzenStack Gap="0.5rem"> *@
+@*                         <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.SpaceBetween" AlignItems="AlignItems.Center"> *@
+@*                             <RadzenIcon Icon="trending_down" Style="font-size: 2rem; color: #ee0979;" /> *@
+@*                             <RadzenBadge Text="↑ 15.3%" BadgeStyle="BadgeStyle.Danger" /> *@
+@*                         </RadzenStack> *@
+@*                         <RadzenText TextStyle="TextStyle.Caption">Расходы</RadzenText> *@
+@*                         <RadzenText TextStyle="TextStyle.H4" Style="font-weight: 800; color: #ee0979;">@FormatCurrency(totalExpenses)</RadzenText> *@
+@*                         <RadzenText TextStyle="TextStyle.Caption" Style="color: #999;">За этот месяц</RadzenText> *@
+@*                     </RadzenStack> *@
+@*                 </RadzenCard> *@
+@*             </RadzenColumn> *@
+
+@*             <RadzenColumn Size="12" SizeMD="6" SizeLG="3"> *@
+@*                 <RadzenCard Style="height: 100%;"> *@
+@*                     <RadzenStack Gap="0.5rem"> *@
+@*                         <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.SpaceBetween" AlignItems="AlignItems.Center"> *@
+@*                             <RadzenIcon Icon="savings" Style="font-size: 2rem; color: #667eea;" /> *@
+@*                             <RadzenBadge Text="↑ 5.7%" BadgeStyle="BadgeStyle.Info" /> *@
+@*                         </RadzenStack> *@
+@*                         <RadzenText TextStyle="TextStyle.Caption">Сбережения</RadzenText> *@
+@*                         <RadzenText TextStyle="TextStyle.H4" Style="font-weight: 800; color: #667eea;">@FormatCurrency(savings)</RadzenText> *@
+@*                         <RadzenText TextStyle="TextStyle.Caption" Style="color: #999;">Цель: @FormatCurrency(savingsGoal)</RadzenText> *@
+@*                     </RadzenStack> *@
+@*                 </RadzenCard> *@
+@*             </RadzenColumn> *@
+@*         </RadzenRow> *@
+
+@*         <!-- Charts & Categories --> *@
+@*         <RadzenRow Gap="1.5rem" Style="margin-bottom: 2rem;"> *@
+@*             <!-- Income/Expense Chart --> *@
+@*             <RadzenColumn Size="12" SizeLG="8"> *@
+@*                 <RadzenCard> *@
+@*                     <RadzenStack Gap="1rem"> *@
+@*                         <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.SpaceBetween" AlignItems="AlignItems.Center"> *@
+@*                             <RadzenText TextStyle="TextStyle.H6" Style="margin: 0; font-weight: 700;">Доходы и расходы</RadzenText> *@
+@*                             <RadzenSelectBar @bind-Value="@selectedPeriod" TValue="string" Change="@OnPeriodChange"> *@
+@*                                 <Items> *@
+@*                                     <RadzenSelectBarItem Text="Неделя"/> *@
+@*                                     <RadzenSelectBarItem Text="Месяц" /> *@
+@*                                     <RadzenSelectBarItem Text="Год" /> *@
+@*                                 </Items> *@
+@*                             </RadzenSelectBar> *@
+@*                         </RadzenStack> *@
+@*                         <RadzenChart> *@
+@*                             <RadzenLineSeries Smooth="true" Data="@incomeData" CategoryProperty="Date" Title="Доходы" LineType="LineType.Solid" ValueProperty="Amount"> *@
+@*                                 <RadzenSeriesDataLabels Visible="false" /> *@
+@*                                 <RadzenMarkers MarkerType="MarkerType.Circle" /> *@
+@*                             </RadzenLineSeries> *@
+@*                             <RadzenLineSeries Smooth="true" Data="@expenseData" CategoryProperty="Date" Title="Расходы" LineType="LineType.Solid" ValueProperty="Amount"> *@
+@*                                 <RadzenSeriesDataLabels Visible="false" /> *@
+@*                                 <RadzenMarkers MarkerType="MarkerType.Circle" /> *@
+@*                             </RadzenLineSeries> *@
+@*                             <RadzenValueAxis> *@
+@*                                 <RadzenGridLines Visible="true" /> *@
+@*                                 <RadzenAxisTitle Text="Сумма (₽)" /> *@
+@*                             </RadzenValueAxis> *@
+@*                             <RadzenCategoryAxis> *@
+@*                                 <RadzenGridLines Visible="false" /> *@
+@*                             </RadzenCategoryAxis> *@
+@*                             <RadzenLegend Position="LegendPosition.Top" /> *@
+@*                         </RadzenChart> *@
+@*                     </RadzenStack> *@
+@*                 </RadzenCard> *@
+@*             </RadzenColumn> *@
+
+@*             <!-- Category Breakdown --> *@
+@*             <RadzenColumn Size="12" SizeLG="4"> *@
+@*                 <RadzenCard Style="height: 100%;"> *@
+@*                     <RadzenStack Gap="1rem"> *@
+@*                         <RadzenText TextStyle="TextStyle.H6" Style="margin: 0; font-weight: 700;">Траты по категориям</RadzenText> *@
+@*                         <RadzenChart Style="height: 400px;"> *@
+@*                             <RadzenDonutSeries Data="@categoryData" CategoryProperty="CategoryName" ValueProperty="Amount" Title="Расходы"> *@
+@*                                 <RadzenSeriesDataLabels Visible="true" /> *@
+@*                             </RadzenDonutSeries> *@
+@*                         </RadzenChart> *@
+@*                     </RadzenStack> *@
+@*                 </RadzenCard> *@
+@*             </RadzenColumn> *@
+@*         </RadzenRow> *@
+
+@*         <!-- Transactions & Budgets --> *@
+@*         <RadzenRow Gap="1.5rem"> *@
+@*             <!-- Recent Transactions --> *@
+@*             <RadzenColumn Size="12" SizeLG="6"> *@
+@*                 <RadzenCard> *@
+@*                     <RadzenStack Gap="1rem"> *@
+@*                         <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.SpaceBetween" AlignItems="AlignItems.Center"> *@
+@*                             <RadzenText TextStyle="TextStyle.H6" Style="margin: 0; font-weight: 700;">Последние транзакции</RadzenText> *@
+@*                             <RadzenButton Text="Все" ButtonStyle="ButtonStyle.Light" Size="ButtonSize.Small" Click="@(() => Navigation.NavigateTo("/transactions"))" /> *@
+@*                         </RadzenStack> *@
+                        
+@*                         <RadzenDataList Data="@recentTransactions" TItem="TransactionData" Style="max-height: 400px; overflow-y: auto;"> *@
+@*                             <Template Context="transaction"> *@
+@*                                 <RadzenCard Style="margin-bottom: 0.5rem; padding: 1rem;"> *@
+@*                                     <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.SpaceBetween" AlignItems="AlignItems.Center"> *@
+@*                                         <RadzenStack Orientation="Orientation.Horizontal" Gap="1rem" AlignItems="AlignItems.Center"> *@
+@*                                             <RadzenBadge Text="@GetTransactionIcon(transaction.CategoryName)"  *@
+@*                                                        BadgeStyle="@(transaction.Type == "income" ? BadgeStyle.Success : BadgeStyle.Danger)"  *@
+@*                                                        Style="font-size: 1.5rem; padding: 0.75rem;" /> *@
+@*                                             <RadzenStack Gap="0.25rem"> *@
+@*                                                 <RadzenText TextStyle="TextStyle.Body1" Style="font-weight: 600; margin: 0;"> *@
+@*                                                     @transaction.Description *@
+@*                                                 </RadzenText> *@
+@*                                                 <RadzenText TextStyle="TextStyle.Caption" Style="color: #999; margin: 0;"> *@
+@*                                                     @transaction.TransactionDate.ToString("dd MMM, HH:mm") *@
+@*                                                 </RadzenText> *@
+@*                                             </RadzenStack> *@
+@*                                         </RadzenStack> *@
+@*                                         <RadzenText TextStyle="TextStyle.H6"  *@
+@*                                                   Style="@($"margin: 0; font-weight: 700; color: {(transaction.Type == "income" ? "#11998e" : "#ee0979")}")"> *@
+@*                                             @(transaction.Type == "income" ? "+" : "-")@FormatCurrency(transaction.Amount) *@
+@*                                         </RadzenText> *@
+@*                                     </RadzenStack> *@
+@*                                 </RadzenCard> *@
+@*                             </Template> *@
+@*                         </RadzenDataList> *@
+@*                     </RadzenStack> *@
+@*                 </RadzenCard> *@
+@*             </RadzenColumn> *@
+
+@*             <!-- Budgets --> *@
+@*             <RadzenColumn Size="12" SizeLG="6"> *@
+@*                 <RadzenCard> *@
+@*                     <RadzenStack Gap="1rem"> *@
+@*                         <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.SpaceBetween" AlignItems="AlignItems.Center"> *@
+@*                             <RadzenText TextStyle="TextStyle.H6" Style="margin: 0; font-weight: 700;">Бюджеты на месяц</RadzenText> *@
+@*                             <RadzenButton Text="Управление" ButtonStyle="ButtonStyle.Light" Size="ButtonSize.Small" Click="@(() => Navigation.NavigateTo("/budgets"))" /> *@
+@*                         </RadzenStack> *@
+
+@*                         @foreach (var budget in budgets) *@
+@*                         { *@
+@*                             <RadzenCard Style="padding: 1rem;"> *@
+@*                                 <RadzenStack Gap="0.5rem"> *@
+@*                                     <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.SpaceBetween" AlignItems="AlignItems.Center"> *@
+@*                                         <RadzenText TextStyle="TextStyle.Body1" Style="font-weight: 600; margin: 0;"> *@
+@*                                             @budget.Icon @budget.CategoryName *@
+@*                                         </RadzenText> *@
+@*                                         <RadzenText TextStyle="TextStyle.Body2" Style="color: #666; margin: 0;"> *@
+@*                                             @FormatCurrency(budget.Spent) / @FormatCurrency(budget.Limit) *@
+@*                                         </RadzenText> *@
+@*                                     </RadzenStack> *@
+                                    
+@*                                     <RadzenProgressBar Value="@budget.PercentageUsed" Max="100"  *@
+@*                                                      ProgressBarStyle="@GetBudgetStyle(budget.PercentageUsed)"  *@
+@*                                                      ShowValue="true" /> *@
+                                    
+@*                                     @if (budget.PercentageUsed >= 80) *@
+@*                                     { *@
+@*                                         <RadzenAlert AlertStyle="AlertStyle.Warning" Variant="Variant.Flat" Size="AlertSize.Small" Shade="Shade.Lighter"> *@
+@*                                             Приближается к лимиту *@
+@*                                         </RadzenAlert> *@
+@*                                     } *@
+@*                                 </RadzenStack> *@
+@*                             </RadzenCard> *@
+@*                         } *@
+@*                     </RadzenStack> *@
+@*                 </RadzenCard> *@
+@*             </RadzenColumn> *@
+@*         </RadzenRow> *@
+@*     </RadzenBody> *@
+@* </RadzenLayout> *@
+
+@* @code { *@
+    
+@*     private string userName = ""; *@
+@*     private string userEmail = ""; *@
+@*     private int unreadNotifications = 3; *@
+    
+@*     // Stats *@
+@*     private decimal totalBalance = 184230; *@
+@*     private decimal totalIncome = 245000; *@
+@*     private decimal totalExpenses = 89420; *@
+@*     private decimal savings = 155580; *@
+@*     private decimal savingsGoal = 200000; *@
+    
+@*     // Period *@
+@*     private string selectedPeriod = "month"; *@
+    
+@*     // Chart Data *@
+@*     private List<ChartDataPoint> incomeData = new(); *@
+@*     private List<ChartDataPoint> expenseData = new(); *@
+@*     private List<CategoryChartData> categoryData = new(); *@
+    
+@*     // Transactions *@
+@*     private List<TransactionData> recentTransactions = new(); *@
+    
+@*     // Budgets *@
+@*     private List<BudgetData> budgets = new(); *@
+
+@*     protected override async Task OnInitializedAsync() *@
+@*     { *@
+       
+@*     } *@
+
+@*     private void LoadMockData() *@
+@*     { *@
+@*         // Income/Expense Chart Data *@
+@*         incomeData = new List<ChartDataPoint> *@
+@*         { *@
+@*             new() { Date = "Пн", Amount = 85000 }, *@
+@*             new() { Date = "Вт", Amount = 0 }, *@
+@*             new() { Date = "Ср", Amount = 0 }, *@
+@*             new() { Date = "Чт", Amount = 0 }, *@
+@*             new() { Date = "Пт", Amount = 0 }, *@
+@*             new() { Date = "Сб", Amount = 4200 }, *@
+@*             new() { Date = "Вс", Amount = 0 } *@
+@*         }; *@
+
+@*         expenseData = new List<ChartDataPoint> *@
+@*         { *@
+@*             new() { Date = "Пн", Amount = 0 }, *@
+@*             new() { Date = "Вт", Amount = 1245 }, *@
+@*             new() { Date = "Ср", Amount = 3500 }, *@
+@*             new() { Date = "Чт", Amount = 2340 }, *@
+@*             new() { Date = "Пт", Amount = 650 }, *@
+@*             new() { Date = "Сб", Amount = 0 }, *@
+@*             new() { Date = "Вс", Amount = 0 } *@
+@*         }; *@
+
+@*         // Category Data *@
+@*         categoryData = new List<CategoryChartData> *@
+@*         { *@
+@*             new() { CategoryName = "Еда", Amount = 24350 }, *@
+@*             new() { CategoryName = "Транспорт", Amount = 18720 }, *@
+@*             new() { CategoryName = "Покупки", Amount = 32450 }, *@
+@*             new() { CategoryName = "Развлечения", Amount = 13900 } *@
+@*         }; *@
+
+@*         // Transactions *@
+@*         recentTransactions = new List<TransactionData> *@
+@*         { *@
+@*             new() { Description = "Зарплата", CategoryName = "Доход", Amount = 85000, Type = "income", TransactionDate = DateTime.Now }, *@
+@*             new() { Description = "Dodopizza", CategoryName = "Еда", Amount = 1245, Type = "expense", TransactionDate = DateTime.Now.AddHours(-5) }, *@
+@*             new() { Description = "Заправка", CategoryName = "Транспорт", Amount = 3500, Type = "expense", TransactionDate = DateTime.Now.AddDays(-1) }, *@
+@*             new() { Description = "Пятёрочка", CategoryName = "Продукты", Amount = 2340, Type = "expense", TransactionDate = DateTime.Now.AddDays(-2) }, *@
+@*             new() { Description = "MTS", CategoryName = "Связь", Amount = 650, Type = "expense", TransactionDate = DateTime.Now.AddDays(-3) } *@
+@*         }; *@
+
+@*         // Budgets *@
+@*         budgets = new List<BudgetData> *@
+@*         { *@
+@*             new() { CategoryName = "Еда", Icon = "🍔", Spent = 24350, Limit = 50000, PercentageUsed = 48.7 }, *@
+@*             new() { CategoryName = "Транспорт", Icon = "🚗", Spent = 18720, Limit = 30000, PercentageUsed = 62.4 }, *@
+@*             new() { CategoryName = "Покупки", Icon = "🛒", Spent = 32450, Limit = 40000, PercentageUsed = 81.1 }, *@
+@*             new() { CategoryName = "Развлечения", Icon = "🎮", Spent = 13900, Limit = 20000, PercentageUsed = 69.5 } *@
+@*         }; *@
+@*     } *@
+
+@*     private void OnPeriodChange(object value) *@
+@*     { *@
+@*         // Reload chart data based on period *@
+@*         StateHasChanged(); *@
+@*     } *@
+
+@*     private async Task OpenAddTransactionDialog() *@
+@*     { *@
+   
+@*     } *@
+
+@*     private async Task ShowNotifications() *@
+@*     { *@
+@*         NotificationService.Notify(new NotificationMessage *@
+@*         { *@
+@*             Severity = NotificationSeverity.Info, *@
+@*             Summary = "Уведомления", *@
+@*             Detail = "У вас 3 непрочитанных уведомления", *@
+@*             Duration = 4000 *@
+@*         }); *@
+@*     } *@
+
+@*     private async Task Logout() *@
+@*     { *@
+@*         Navigation.NavigateTo("/api/auth/logout", forceLoad: true); *@
+@*     } *@
+
+@*     private string FormatCurrency(decimal amount) *@
+@*     { *@
+@*         return $"₽{amount:N0}"; *@
+@*     } *@
+
+@*     private string GetTransactionIcon(string categoryName) *@
+@*     { *@
+@*         return categoryName switch *@
+@*         { *@
+@*             "Еда" => "🍕", *@
+@*             "Транспорт" => "⛽", *@
+@*             "Продукты" => "🛒", *@
+@*             "Связь" => "📱", *@
+@*             "Доход" => "💼", *@
+@*             _ => "💰" *@
+@*         }; *@
+@*     } *@
+
+@*     private ProgressBarStyle GetBudgetStyle(double percentage) *@
+@*     { *@
+@*         if (percentage >= 90) return ProgressBarStyle.Danger; *@
+@*         if (percentage >= 80) return ProgressBarStyle.Warning; *@
+@*         return ProgressBarStyle.Success; *@
+@*     } *@
+@* } *@

@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Финансовый менеджер - Управляй своими финансами</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 180px 50px 100px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 64px;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            background: linear-gradient(to right, #fff, rgba(255,255,255,0.8));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-text .highlight {
+            display: block;
+            background: linear-gradient(to right, #fff, #f0f0f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-text p {
+            font-size: 20px;
+            line-height: 1.6;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn-cta {
+            background: white;
+            color: #667eea;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-features {
+            display: flex;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .hero-feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .hero-feature span {
+            font-size: 20px;
+        }
+
+        .dashboard-preview {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 30px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .preview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .preview-header h3 {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .preview-tabs {
+            display: flex;
+            gap: 8px;
+        }
+
+        .preview-tab {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .preview-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .preview-stat {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .preview-stat-label {
+            font-size: 12px;
+            opacity: 0.7;
+            margin-bottom: 8px;
+        }
+
+        .preview-stat-value {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .preview-chart {
+            background: rgba(255, 255, 255, 0.1);
+            height: 180px;
+            border-radius: 15px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            padding: 20px;
+            gap: 10px;
+        }
+
+        .chart-bar {
+            flex: 1;
+            background: linear-gradient(to top, rgba(255,255,255,0.5), rgba(255,255,255,0.2));
+            border-radius: 8px 8px 0 0;
+            animation: growBar 1.5s ease-out;
+        }
+
+        @keyframes growBar {
+            from { height: 0; }
+        }
+
+        .features {
+            padding: 120px 50px;
+            background: #0a0a0a;
+        }
+
+        .features-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .feature-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .feature-card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .feature-card p {
+            color: #aaa;
+            line-height: 1.6;
+            font-size: 15px;
+            position: relative;
+        }
+
+        .stats-section {
+            padding: 120px 50px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100%" height="100%" fill="url(%23dots)"/></svg>');
+        }
+
+        .stats-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 56px;
+            font-weight: 900;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #fff, rgba(255,255,255,0.8));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        .cta-section {
+            padding: 120px 50px;
+            background: #0a0a0a;
+        }
+
+        .cta-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            padding: 80px 60px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .cta-content h2 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .cta-content p {
+            font-size: 18px;
+            color: #aaa;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content {
+                padding: 140px 30px 60px;
+            }
+            
+            .hero-text h1 {
+                font-size: 42px;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">Финансовый менеджер</a>
+        <ul class="nav-links">
+            <li><a href="#features">Возможности</a></li>
+            <li><a href="pricing.html">Тарифы</a></li>
+            <li><a href="about.html">О нас</a></li>
+            <li><a href="contact.html">Контакты</a></li>
+        </ul>
+        <div class="nav-buttons">
+            <a href="auth.html" class="btn btn-outline">Войти</a>
+            <a href="auth.html" class="btn btn-primary">Начать</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+        <div class="floating-shape shape-3"></div>
+        
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>
+                    Управляй финансами
+                    <span class="highlight">легко и умно</span>
+                </h1>
+                <p>
+                    Полный контроль над доходами и расходами. Аналитика, бюджеты, интеграция с банками и Telegram-уведомления в одном приложении.
+                </p>
+                <div class="hero-buttons">
+                    <a href="auth.html" class="btn btn-large btn-cta">Попробовать бесплатно</a>
+                    <a href="#features" class="btn btn-large btn-outline">Смотреть демо</a>
+                </div>
+                <div class="hero-features">
+                    <div class="hero-feature">
+                        <span>✓</span> Бесплатно навсегда
+                    </div>
+                    <div class="hero-feature">
+                        <span>✓</span> Без рекламы
+                    </div>
+                    <div class="hero-feature">
+                        <span>✓</span> Безопасно
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-mockup">
+                <div class="dashboard-preview">
+                    <div class="preview-header">
+                        <h3>📊 Dashboard</h3>
+                        <div class="preview-tabs">
+                            <div class="preview-tab" style="background: white;"></div>
+                            <div class="preview-tab"></div>
+                            <div class="preview-tab"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="preview-stats">
+                        <div class="preview-stat">
+                            <div class="preview-stat-label">Доходы</div>
+                            <div class="preview-stat-value">₽245,000</div>
+                        </div>
+                        <div class="preview-stat">
+                            <div class="preview-stat-label">Расходы</div>
+                            <div class="preview-stat-value">₽89,420</div>
+                        </div>
+                    </div>
+                    
+                    <div class="preview-chart">
+                        <div class="chart-bar" style="height: 60%;"></div>
+                        <div class="chart-bar" style="height: 85%;"></div>
+                        <div class="chart-bar" style="height: 45%;"></div>
+                        <div class="chart-bar" style="height: 95%;"></div>
+                        <div class="chart-bar" style="height: 70%;"></div>
+                        <div class="chart-bar" style="height: 55%;"></div>
+                        <div class="chart-bar" style="height: 80%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <div class="section-header">
+            <span class="section-tag">Возможности</span>
+            <h2>Всё для управления финансами</h2>
+            <p>Мощные инструменты для контроля бюджета, аналитики и планирования</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card card">
+                <div class="feature-icon">📊</div>
+                <h3>Умная аналитика</h3>
+                <p>Визуализация доходов и расходов с помощью интерактивных графиков. Отслеживайте тренды и принимайте обоснованные решения.</p>
+            </div>
+
+            <div class="feature-card card">
+                <div class="feature-icon">💰</div>
+                <h3>Управление бюджетами</h3>
+                <p>Создавайте бюджеты по категориям с автоматическими уведомлениями при превышении лимитов.</p>
+            </div>
+
+            <div class="feature-card card">
+                <div class="feature-icon">🏦</div>
+                <h3>Интеграция с банками</h3>
+                <p>Автоматическая синхронизация транзакций через Open Banking API. Все счета в одном месте.</p>
+            </div>
+
+            <div class="feature-card card">
+                <div class="feature-icon">📱</div>
+                <h3>Telegram-бот</h3>
+                <p>Добавляйте расходы и получайте уведомления прямо в Telegram. Быстро, удобно, всегда под рукой.</p>
+            </div>
+
+            <div class="feature-card card">
+                <div class="feature-icon">💱</div>
+                <h3>Мультивалютность</h3>
+                <p>Поддержка нескольких валют с автоматическим обновлением курсов. Идеально для путешественников.</p>
+            </div>
+
+            <div class="feature-card card">
+                <div class="feature-icon">🔒</div>
+                <h3>Безопасность данных</h3>
+                <p>Шифрование данных, двухфакторная аутентификация. Ваши финансы под надёжной защитой.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number">50K+</div>
+                <div class="stat-label">Активных пользователей</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">2M+</div>
+                <div class="stat-label">Транзакций обработано</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">99.9%</div>
+                <div class="stat-label">Uptime</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">4.9★</div>
+                <div class="stat-label">Рейтинг пользователей</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>Начните контролировать финансы уже сегодня</h2>
+            <p>Присоединяйтесь к тысячам пользователей, которые уже взяли свои финансы под контроль</p>
+            <a href="auth.html" class="btn btn-large btn-cta">Создать аккаунт бесплатно</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>Финансовый менеджер</h3>
+                <p>Современное решение для управления личными финансами. Простота, безопасность и полный контроль.</p>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Продукт</h4>
+                <ul>
+                    <li><a href="#features">Возможности</a></li>
+                    <li><a href="pricing.html">Тарифы</a></li>
+                    <li><a href="#">Интеграции</a></li>
+                    <li><a href="#">API</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Компания</h4>
+                <ul>
+                    <li><a href="about.html">О нас</a></li>
+                    <li><a href="#">Блог</a></li>
+                    <li><a href="#">Карьера</a></li>
+                    <li><a href="contact.html">Контакты</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Поддержка</h4>
+                <ul>
+                    <li><a href="#">Помощь</a></li>
+                    <li><a href="#">Документация</a></li>
+                    <li><a href="#">Политика</a></li>
+                    <li><a href="#">Безопасность</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            © 2025 Финансовый менеджер. Все права защищены.
+        </div>
+    </footer>
+
+    <script src="scripts.js"></script>
+</body>
+</html>

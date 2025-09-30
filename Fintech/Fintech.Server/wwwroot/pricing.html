@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Финансовый менеджер - Тарифы</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .pricing-hero {
+            padding: 150px 50px 80px;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .pricing-hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .pricing-hero h1 {
+            font-size: 56px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .pricing-hero p {
+            font-size: 20px;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .billing-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin: 40px 0 60px;
+        }
+
+        .billing-toggle span {
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 60px;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-switch.active {
+            background: white;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 24px;
+            height: 24px;
+            background: white;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-switch.active .toggle-slider {
+            background: #667eea;
+            transform: translateX(30px);
+        }
+
+        .discount-badge {
+            background: #11998e;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .pricing-section {
+            padding: 80px 50px;
+            background: #0a0a0a;
+        }
+
+        .pricing-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .pricing-card {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 40px;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(102, 126, 234, 0.5);
+        }
+
+        .pricing-card.popular {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+            border-color: #667eea;
+            transform: scale(1.05);
+        }
+
+        .pricing-card.popular:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 8px 24px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .plan-name {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .plan-description {
+            color: #999;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .plan-price {
+            display: flex;
+            align-items: baseline;
+            gap: 5px;
+            margin-bottom: 30px;
+        }
+
+        .currency {
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .amount {
+            font-size: 56px;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .period {
+            font-size: 16px;
+            color: #999;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .plan-features li {
+            padding: 12px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .plan-features li:last-child {
+            border-bottom: none;
+        }
+
+        .feature-icon {
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+
+        .feature-icon.disabled {
+            background: #333;
+            opacity: 0.5;
+        }
+
+        .plan-features li.disabled {
+            color: #666;
+        }
+
+        .plan-button {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #667eea;
+            background: transparent;
+            color: white;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .plan-button:hover {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .pricing-card.popular .plan-button {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .faq-section {
+            padding: 80px 50px;
+            background: #0a0a0a;
+        }
+
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05), rgba(118, 75, 162, 0.05));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            border-color: rgba(102, 126, 234, 0.3);
+        }
+
+        .faq-question {
+            padding: 25px 30px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .faq-icon {
+            font-size: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            color: #999;
+            line-height: 1.6;
+        }
+
+        .faq-answer-content {
+            padding: 0 30px 25px;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+        }
+
+        @media (max-width: 1024px) {
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-card.popular {
+                transform: scale(1);
+            }
+
+            .pricing-card.popular:hover {
+                transform: translateY(-10px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .pricing-hero {
+                padding: 120px 30px 60px;
+            }
+
+            .pricing-hero h1 {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">Финансовый менеджер</a>
+        <ul class="nav-links">
+            <li><a href="index.html#features">Возможности</a></li>
+            <li><a href="pricing.html">Тарифы</a></li>
+            <li><a href="about.html">О нас</a></li>
+            <li><a href="contact.html">Контакты</a></li>
+        </ul>
+        <div class="nav-buttons">
+            <a href="auth.html" class="btn btn-outline">Войти</a>
+            <a href="auth.html" class="btn btn-primary">Начать</a>
+        </div>
+    </nav>
+
+    <section class="pricing-hero">
+        <div class="pricing-hero-content">
+            <h1>Простые и прозрачные цены</h1>
+            <p>Выберите тариф, который подходит именно вам. Все тарифы включают 14-дневный бесплатный пробный период.</p>
+
+            <div class="billing-toggle">
+                <span>Ежемесячно</span>
+                <div class="toggle-switch" onclick="toggleBilling(this)">
+                    <div class="toggle-slider"></div>
+                </div>
+                <span>Ежегодно</span>
+                <span class="discount-badge">-20%</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing-section">
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <div class="plan-name">Базовый</div>
+                <div class="plan-description">Для начинающих пользователей</div>
+
+                <div class="plan-price">
+                    <span class="currency">₽</span>
+                    <span class="amount">0</span>
+                    <span class="period">/ месяц</span>
+                </div>
+
+                <ul class="plan-features">
+                    <li>
+                        <div class="feature-icon">✓</div>
+                        <span>До 50 транзакций в месяц</span>
+                    </li>
+                    <li>
+                        <div class="feature-icon">✓</div>
+                        <span>3 банковских счета</span>
+                    </li>
+                    <li>
+                        <div class="feature-icon">✓</div>
+                        <span>Базовая аналитика</span>
+                    </li>
+                    <li>
+                        <div class="feature-icon">✓</div>
+                        <span>Telegram-уведомления</span>
+                    </li>
+                    <li class="disabled">
+                        <div class="feature-icon disabled">✗</div>
+                        <span>Интеграция с банками</span>
+                    </li>
+                    <li class="disabled">
+                        <div class="feature-icon disabled">✗</div>
+                        <span>Бюджеты и цели</span>
+                    </li>
+                    <li class="disabled">
+                        <div class="feature-icon disabled">✗</div>
+                        <span>Экспорт данных</span>
+                    </li>
+                </ul>
+
+                <button class="plan-button">Начать бесплатно</button>
+            </div>
+
+            <div class="pricing-card popular">
+                <div class="popular-badge">Популярный</div>
+                <div class="plan-name">Профессиональный</div>
+                <div class="plan-description">Для активных пользователей</div>
+
+                <div class="plan-price">
+                    <span class="currency">₽</span>
+                    <span class="amount monthly">499</span>
+                    <span class="amount yearly" style="display: none;">4,990</span>
+                    <span class="period monthly">/ месяц</span>
+                    <span class="period yearly" style="display: none;">/ год</span>
+                </div>
+
+                <ul class="plan-features">
+                    <li>
+                        <div class="feature-icon">✓</div>
+                        <span>Безлимитные транзакции</span>
+                    </li>
+                    <li>
+                        <div class="feature-icon">✓</div>
+                        <span>Безлимитные счета</span>
+                    </li>
+                    <li>
+                        <div class="feature-icon">✓</div>
+                        <span>Расширенная аналитика</span>
+                    </li>
+                    <li>
+                        <div class="feature-icon">✓</div>
+                        <span>Telegram-бот с командами</span>
+                    </li>
+                    <li>
+                        <div class="feature-icon">✓</div>
+                        <span>Интеграция с 5 банками</span>
+                    </li>
+                    <li>
+                        <div class="feature-icon">✓</div>
+                        <span>Бюджеты и финансовые цели</span>
+                    </li>
+                    <li>
+                        <div class="feature-icon">✓</div>
+                        <span>Экспорт в Excel/PDF</span>
+                    </li>
+                </ul>
+
+                <button class="plan-button">Попробовать 14 дней</button>
+            </div>
+
+            <div class="pricing-card">
+                <div class="plan-name">Бизнес</div>
+                <div class="plan-description">Для семей и команд</div>
+
+                <div class="plan-price">
+                    <span class="currency">₽</span>
+                    <span class="amount monthly">999</span>
+                    <span class="amount yearly" style="display: none;">9,990</span>
+                    <span class="period monthly">/ месяц</span>
+                    <span class="period yearly" style="display: none;">/ год</span>
+                </div>
+
+                <ul class="plan-features">
+                    <li>
+                        <div class="feature-icon">✓</div>
+                        <span>Всё из Pro +</span>
+                    </li>
+                    <li>
+                        <div class="feature-icon">✓</div>
+                        <span>До 5 пользователей</span>
+                    </li>
+                    <li>
+                        <div class="feature-icon">✓</div>
+                        <span>Общие бюджеты</span>
+                    </li>
+                    <li>
+                        <div class="feature-icon">✓</div>
+                        <span>Безлимитные банки</span>
+                    </li>
+                    <li>
+                        <div class="feature-icon">✓</div>
+                        <span>Приоритетная поддержка</span>
+                    </li>
+                    <li>
+                        <div class="feature-icon">✓</div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>Финансовый менеджер</h3>
+                <p>Современное решение для управления личными финансами. Простота, безопасность и полный контроль.</p>
+            </div>
+
+            <div class="footer-links">
+                <h4>Продукт</h4>
+                <ul>
+                    <li><a href="#features">Возможности</a></li>
+                    <li><a href="pricing.html">Тарифы</a></li>
+                    <li><a href="#">Интеграции</a></li>
+                    <li><a href="#">API</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Компания</h4>
+                <ul>
+                    <li><a href="about.html">О нас</a></li>
+                    <li><a href="#">Блог</a></li>
+                    <li><a href="#">Карьера</a></li>
+                    <li><a href="contact.html">Контакты</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Поддержка</h4>
+                <ul>
+                    <li><a href="#">Помощь</a></li>
+                    <li><a href="#">Документация</a></li>
+                    <li><a href="#">Политика</a></li>
+                    <li><a href="#">Безопасность</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            © 2025 Финансовый менеджер. Все права защищены.
+        </div>
+    </footer>
+    <script src="scripts.js"></script>
+</body>
+</html>
